@@ -259,15 +259,26 @@ def generate_reply(ticket, retrieved_knowledge):
             "Airwave Fibernet Support Team"
         )
 
-        # Disconnection: customer-friendly guidance
+         # Disconnection / service cancellation: only explicit cancellation requests
     elif any(keyword in ticket_lower for keyword in [
-        "disconnect",
-        "disconnection",
-        "cancel connection",
-        "terminate connection",
-        "close account",
-        "stop service"
+        "cancel my connection",
+        "cancel my broadband",
+        "cancel my internet",
+        "request disconnection",
+        "disconnect my connection",
+        "disconnect my broadband",
+        "terminate my connection",
+        "terminate my service",
+        "close my account",
+        "stop my broadband service",
+        "stop my internet service"
     ]):
+        resolution_steps.append(
+            "We have received your request to disconnect your broadband service."
+        )
+        resolution_steps.append(
+            "Our support team will guide you through the disconnection process and confirm any outstanding dues or required steps."
+        )
         resolution_steps.append(
             "We have received your request to disconnect your broadband service."
         )
@@ -324,7 +335,35 @@ def generate_reply(ticket, retrieved_knowledge):
             "If the payment failed at the bank, the amount is usually "
             "reversed automatically within 5-7 working days."
         )
+        # Slow internet speed troubleshooting
+    elif any(keyword in ticket_lower for keyword in [
+        "slow speed",
+        "slow internet",
+        "internet is slow",
+        "internet very slow",
+        "very slow",
+        "slow connection",
+        "buffering",
+        "speed issue",
+        "speed is low",
+        "low internet speed"
+    ]):
 
+        resolution_steps.append(
+            "Restart your router by switching it off for 30 seconds and then turning it back on."
+        )
+
+        resolution_steps.append(
+            "Connect one device at a time and check whether the internet speed improves."
+        )
+
+        resolution_steps.append(
+            "Run an internet speed test and note the download and upload speeds."
+        )
+
+        resolution_steps.append(
+            "If the speed remains slow, our support team will investigate your connection."
+        )
     # Router / Wi-Fi issue: safer initial troubleshooting
     elif any(keyword in ticket_lower for keyword in [
         "wifi",
@@ -495,10 +534,16 @@ def process_ticket(ticket):
     elif any(keyword in ticket_lower for keyword in [
         "slow speed",
         "slow internet",
+        "internet is slow",
+        "internet very slow",
+        "very slow internet",
+        "very slow",
         "slow connection",
         "buffering",
         "speed issue",
-        "pages take a long time"
+        "pages take a long time",
+        "speed is low",
+        "low internet speed"
     ]):
 
         retrieved_knowledge = [

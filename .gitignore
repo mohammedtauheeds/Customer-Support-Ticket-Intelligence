@@ -221,3 +221,39 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+# Python cache
+__pycache__/
+*.pyc
+
+# Virtual environment
+.venv/
+
+# Local databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Environment variables and secrets
+.env
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+
+# Agent configuration (local)
+.agents/
+# Project datasets - keep local
+01_initial_data/*.csv
+
+# Evaluation files - review before publishing
+02_evaluation/*.csv
+
+# Local databases
+03_database/
+# Backup files
+*_backup.py
+# Evaluation data - keep local
+02_evaluation/
