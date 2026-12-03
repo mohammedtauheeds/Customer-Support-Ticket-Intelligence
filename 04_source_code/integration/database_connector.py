@@ -31,6 +31,8 @@ def save_processed_ticket(ticket_input, pipeline_result):
         "priority": classification.get("priority"),
         "summary": pipeline_result.get("summary"),
         "suggested_reply": pipeline_result.get("reply"),
+        "city": analysis.get("city"),
+        "channel": analysis.get("channel"),
         "status": "Open"
     }
 

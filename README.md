@@ -729,3 +729,84 @@ The project demonstrates the practical application of AI and data analytics to c
 
 **Customer Support Ticket Intelligence**  
 Final Project
+
+---
+
+# Staff Portal Upgrade (team-based workspace)
+
+This version adds a modern Streamlit staff portal with staff-ID/password sign-in, team-scoped ticket queues, admin ticket routing, staff account management, and an SQLite database. Existing classification, summarization, knowledge-base reply generation, and analytics modules are retained.
+
+## First-time setup (Windows PowerShell)
+
+Run these commands from the project root (the folder containing `requirements.txt`):
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+```
+
+The SQLite database is created automatically at `03_database/support_tickets.db`. On first launch, the supplied `01_initial_data/cleaned ticket24-25.csv` historical tickets are imported once. The import does not copy customer names or email addresses from that historical file; it stores the customer reference, ticket text, category, priority, status and routing fields.
+
+## Start the application
+
+Open **two terminals**, activate the same `.venv` in each, and make sure both terminals are in the project root.
+
+Terminal 1 — AI API:
+
+```powershell
+uvicorn api.main:app --reload --app-dir 04_source_code
+```
+
+Terminal 2 — staff dashboard:
+
+```powershell
+streamlit run 04_source_code/dashboard/app.py
+```
+
+Open `http://localhost:8501`.
+
+The dashboard's ticket queue reads from SQLite and enforces team scope in its database queries. The unauthenticated API no longer exposes a list-all-tickets or status-update endpoint. New ticket intake continues to use the existing AI API pipeline.
+
+## Initial demo sign-in accounts
+
+These accounts are created only when the staff table is empty. Sign in with a Staff ID and password:
+
+| Role / team | Staff ID | Initial password |
+|---|---|---|
+| Administrator | `ADM001` | `Admin@12345` |
+| No Internet Team | `NIN001` | `Team@12345` |
+| Slow Internet Team | `SLW001` | `Team@12345` |
+| Payment Team | `PAY001` | `Team@12345` |
+| Billing Team | `BIL001` | `Team@12345` |
+| Device Support Team | `DEV001` | `Team@12345` |
+| Field Service Team | `FLD001` | `Team@12345` |
+
+**Important:** These are demo credentials for local evaluation. Change the administrator password immediately from **My Profile** and replace all demo passwords before any real staff use. Do not expose this local demo application to the public internet as-is.
+
+## Ticket routing
+
+The predicted category determines the default team:
+
+| Predicted category | Team |
+|---|---|
+| No Internet / Connection Down | No Internet Team |
+| Slow Speed | Slow Internet Team |
+| Payment Failure | Payment Team |
+| Billing Dispute | Billing Team |
+| Router / Device Issue | Device Support Team |
+| New Connection | New Connection Team |
+| Relocation / Shifting | Field Service Team |
+| Technician Complaint | Field Service Team |
+| Plan Change / Upgrade | Account Support Team |
+| Disconnection Request | Account Support Team |
+| Static IP / Business | Business Support Team |
+| OTT / Add-on Services | Account Support Team |
+| Other / unrecognised category | General Support Team |
+
+Staff accounts see only tickets assigned to their own team and can update the status of those tickets. Administrators can view all tickets, reassign tickets, and create or deactivate staff accounts.
+
+## Production deployment note
+
+This is a local project/demo implementation. Before real company deployment, use HTTPS, managed secrets, secure password-reset and account-recovery processes, audit logs, database backups, session expiry, rate limiting, and a production-grade identity provider/database. The initial demo credentials must not be used in production.

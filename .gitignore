@@ -251,9 +251,14 @@ Thumbs.db
 # Evaluation files - review before publishing
 02_evaluation/*.csv
 
-# Local databases
-03_database/
+# Local databases (keep the database module in version control, ignore runtime DB files)
+!03_database/
+03_database/*
+!03_database/database.py
+03_database/*.db
 # Backup files
 *_backup.py
 # Evaluation data - keep local
 02_evaluation/
+# Visual Studio temporary files
+.vs/

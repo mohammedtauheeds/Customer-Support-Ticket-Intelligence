@@ -6,3 +6,8 @@ sentence-transformers
 faiss-cpu
 langchain-text-splitters
 streamlit
+plotly
+requests
+fastapi
+uvicorn
+joblib
